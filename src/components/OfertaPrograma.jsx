@@ -5,7 +5,7 @@ import {
   MAX_GRUPOS,
   MAX_SUBGRUPOS,
   admiteSubgrupos,
-  esComponenteDPD,
+  esAsignaturaDPD,
   guardarOferta,
   suscribirOfertaPorPrograma,
 } from "../services/oferta.js";
@@ -147,7 +147,7 @@ export default function OfertaPrograma() {
 
   // Los componentes de otros departamentos (Fundamentación, Saberes Específicos y Disciplinares,
   // Electivas, Segunda Lengua, etc.) quedan ocultos para el director de programa.
-  const filasVisibles = useMemo(() => filas.filter((f) => esComponenteDPD(f.componente)), [filas]);
+  const filasVisibles = useMemo(() => filas.filter(esAsignaturaDPD), [filas]);
 
   const secciones = useMemo(() => {
     const mapa = new Map();

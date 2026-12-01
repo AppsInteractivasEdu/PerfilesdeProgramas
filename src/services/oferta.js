@@ -49,6 +49,22 @@ export function esComponenteDPD(componente) {
 }
 
 /**
+ * Asignaturas que el Departamento sí tiene en cuenta aunque el formato de necesidades las ubique en
+ * otro componente (p. ej. «Saberes Específicos y Disciplinares»).
+ */
+const EXCEPCIONES_DPD = [{ programaId: "educacion-infantil", asignatura: "Didáctica de la Lengua Materna" }];
+
+const sinTildes = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+/** ¿La fila de la oferta es del Departamento? Por su componente, o por estar en EXCEPCIONES_DPD. */
+export function esAsignaturaDPD(fila) {
+  return (
+    esComponenteDPD(fila.componente) ||
+    EXCEPCIONES_DPD.some((e) => e.programaId === fila.programaId && sinTildes(e.asignatura) === sinTildes(fila.asignatura))
+  );
+}
+
+/**
  * Suscribe en tiempo real a las asignaturas de la oferta 2027-I de un programa.
  * cb recibe la lista ordenada como en el formato de necesidades (por acuerdo y por orden).
  */

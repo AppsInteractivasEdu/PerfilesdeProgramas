@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { esComponenteDPD, suscribirOfertaTodas } from "../services/oferta.js";
+import { esAsignaturaDPD, suscribirOfertaTodas } from "../services/oferta.js";
 import { formatearUltimaConexion } from "../utils/tiempo.js";
 import { exportarExcelOfertaPrograma, exportarExcelOfertaCompleta } from "../utils/exportExcel.js";
 import { exportarPdfOfertaPrograma, exportarPdfOfertaCompleta } from "../utils/exportPdf.js";
@@ -36,7 +36,7 @@ export default function AvanceOferta({ directorPorPrograma = new Map() }) {
     () =>
       suscribirOfertaTodas(
         (lista) => {
-          setFilas(lista.filter((f) => esComponenteDPD(f.componente)));
+          setFilas(lista.filter(esAsignaturaDPD));
           setCargando(false);
           setError("");
         },
